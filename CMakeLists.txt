@@ -28,7 +28,7 @@ message(STATUS "CPU_NUMS on current server is: ${CPU_NUMS}")
 math(EXPR JOBS "${CPU_NUMS}+${CPU_NUMS}/2")
 set(CMAKE_BUILD_PARALLEL_LEVEL ${JOBS} CACHE STRING "并行编译数")
 message(STATUS "Compiler default work jobs: ${CMAKE_BUILD_PARALLEL_LEVEL}")
-# 文件目录组织
+# 文件目录组织 
 include(cmake/yukinOptions.cmake)
 add_subdirectory(yukin)
 if(YUKIN_BUILD_TESTS)

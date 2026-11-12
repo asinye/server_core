@@ -21,7 +21,7 @@ foreach(TEST_SOURCE IN LISTS YUKIN_TEST_SOURCE)
     set_target_properties("${TEST_NAME}" PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${YUKIN_TEST_OUTPUT_DIRECTORY}"
     )
-    # 实现多配置器生成多个子目录
+    # 实现多配置器共用一个目录
     foreach(CONFIG IN LISTS CMAKE_CONFIGURATION_TYPES)
         string(TOUPPER "${CONFIG}" CONFIG_UPPER)
         set_target_properties("${TEST_NAME}" PROPERTIES

@@ -2,7 +2,7 @@ file(GLOB_RECURSE YUKIN_SOURCES CONFIGURE_DEPENDS *.cpp *.cc *.c)
 file(GLOB_RECURSE YUKIN_HEADERS CONFIGURE_DEPENDS *.h *.hpp)
 
 add_library(yukin STATIC ${YUKIN_SOURCES} ${YUKIN_HEADERS})
-
+// 库给别人使用的方法
 target_include_directories(yukin
     PUBLIC
      $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -16,7 +16,7 @@ target_link_libraries(yukin PUBLIC yukin_options)
 target_compile_options(yukin PRIVATE
     $<$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>:-Werror>
 )
-# 别人如何安装这个库
+# 别人安装库
 install(TARGETS yukin
     EXPORT yukinTargets
     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
