@@ -6,7 +6,7 @@
 
 namespace yukin
 {
-    std::string_view LogLevel::ToString(Level level)
+    std::string_view LogLevel::ToString(Level level) noexcept
     {
         switch (level)
         {
@@ -19,7 +19,7 @@ namespace yukin
         return "UNKOWN";
     }
     /*读取配置*/
-    LogLevel::Level LogLevel::FromString(std::string_view Level)
+    LogLevel::Level LogLevel::FromString(std::string_view Level) noexcept
     {
         std::array<char, 6> tmp{};
         std::transform(Level.begin(), Level.end(), tmp.begin(), [](unsigned char a)

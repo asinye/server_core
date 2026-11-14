@@ -2,7 +2,7 @@ file(GLOB_RECURSE YUKIN_SOURCES CONFIGURE_DEPENDS *.cpp *.cc *.c)
 file(GLOB_RECURSE YUKIN_HEADERS CONFIGURE_DEPENDS *.h *.hpp)
 
 add_library(yukin STATIC ${YUKIN_SOURCES} ${YUKIN_HEADERS})
-// 库给别人使用的方法
+# 库给别人使用的方法
 target_include_directories(yukin
     PUBLIC
      $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>

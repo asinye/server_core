@@ -25,7 +25,7 @@ public:
         if(m_overflow.empty()){
             const std::size_t required_capacity=m_size+len;
             m_overflow.reserve(std::max(INLINE_CAPCITY<<1,required_capacity));
-            m_overflow.insert(m_overflow.end(),m_line.data(),m_line.data()+m_size)
+            m_overflow.insert(m_overflow.end(),m_line.data(),m_line.data()+m_size);
         }
 
         m_overflow.insert(m_overflow.end(),data,data+len);
@@ -40,7 +40,7 @@ public:
     [[nodiscard]] const char* data() const noexcept{
         return m_overflow.empty()?m_line.data():m_overflow.data();
     }
-    [[nodiscard]] const std::size_t size() const noexcept{
+    [[nodiscard]] std::size_t size() const noexcept{
         return m_size;
     }
 
@@ -54,7 +54,7 @@ private:
     std::vector<char> m_overflow;
     std::size_t m_size=0;
 };  
-//适配器模式
+//适配器模式，适配streambuf，优点是可以使用streambuf里面的成员函数，同时可以随时看到缓冲区的内容
 template<std::size_t INLINE_CAPACITY>
 class SmallStreamBuffer final: public std::streambuf
 {
