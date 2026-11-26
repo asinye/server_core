@@ -3,7 +3,6 @@
 
 #include<cstdint>
 #include<chrono>
-#include<source_location>
 #include<string_view>
 
 #include"yukin/logger/log_level.h"
@@ -20,9 +19,8 @@ namespace yukin::detail{
         u64 m_threadID;
         u64 m_fiberID;
         std::string_view m_threadName="";
-        std::string_view m_functionName="";
-        //代替一些文件宏比如__LINE__,__FILE__
-        std::source_location m_location; 
+        std::string_view m_fileName="";
+        u32 m_line = 0;//行号
     };
 }
 

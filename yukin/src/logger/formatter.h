@@ -1,4 +1,4 @@
-/*控制日期输出的格式,组装成一条完整的记录*/
+/*控制日期输出的格式,根据日志记录信息组装成一条完整的记录*/
 #ifndef YUKIN_FORMATTER_H
 #define YUKIN_FORMATTER_H
 
@@ -19,15 +19,15 @@ class Formatter final{
     {
     public:
         virtual ~FormatItem()=default;
-        virtual void format(const LogRecordView& record,FormattedRecordBuffer &output) const noexcept=0;
+        virtual void format(const LogRecordView& record,FormattedRecordBuffer &output) const =0;
     };
 
     explicit Formatter(std::string_view pattern);
-    void format(const LogRecordView& record,FormattedRecordBuffer &output) const noexcept;
+    void format(const LogRecordView& record,FormattedRecordBuffer &output) const ;
     [[nodiscard]] const std::string &getPattern() const noexcept{ return m_pattern;}
     private:
-    int parse() noexcept;
-    void addLiteral(std::string & literal) noexcept;
+    int parse() ;
+    void addLiteral(std::string & literal) ;
     //控制格式
     std::string m_pattern = "";
     std::vector<std::unique_ptr<FormatItem>> m_items;
