@@ -22,7 +22,7 @@ namespace yukin::detail{
         ASSERT_RETNONE2(result.ec==std::errc{},"trans "<<value<<" to chars failed.");
         output.append(buffer.data(),result.ptr-buffer.data());
     } 
-      
+    //添加额外内容，例如对日志格式进行加入东西  
     class LiteralFormatItem final:public Formatter::FormatItem{
         public:
         explicit LiteralFormatItem(std::string value):m_value(std::move(value)){
