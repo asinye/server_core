@@ -220,7 +220,7 @@ int Formatter::parse(){
         addLiteral(literal);
         std::string_view item_format;
         if(i+1<m_pattern.size()&&m_pattern[i+1]=='{'){
-            const std::size_t closing_brace=m_pattern.find('{',i+2);
+            const std::size_t closing_brace=m_pattern.find('}',i+2);
             ASSERT_RETVAL2(closing_brace!=std::string::npos&&closing_brace!=(i+2),-2,"missing a closing brace or empty");
             item_format=std::string_view(m_pattern).substr(i+2,closing_brace-i-2);
             i=closing_brace;
