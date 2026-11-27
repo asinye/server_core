@@ -14,7 +14,7 @@ namespace yukin::detail{
         LogLevel::Level m_level= LogLevel::Level::LOG_LV_DEBUG;
         std::string_view m_loggername="";
         std::string_view m_message="";
-        std::chrono::steady_clock::time_point m_timestamp;
+        std::chrono::system_clock::time_point m_timestamp;
         std::chrono::steady_clock::duration m_elapsed;
         u64 m_threadID;
         u64 m_fiberID;
