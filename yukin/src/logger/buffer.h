@@ -17,8 +17,8 @@ public:
     void append(const char *data,std::size_t len){
         if(len== 0)
             return;
-        if(m_overflow.empty() && m_line.size()+len<=INLINE_CAPCITY){
-           std::memcpy(m_line.data()+m_line.size(),data,len);
+        if(m_overflow.empty() && m_size+len<=INLINE_CAPCITY){
+           std::memcpy(m_line.data()+m_size,data,len);
            m_size+=len;
            return; 
         }

@@ -1,4 +1,8 @@
 # 主要用来测试项目源码
+file(GLOB INNER_TEST_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp"
+)
+
 set(INNER_TEST_NAME test_log_buffer)
 set(INNER_TEST_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/test_log_buffer.cpp")
 

@@ -20,7 +20,7 @@ namespace yukin::detail{
         std::array<char,24> buffer{};
         const auto result=std::to_chars(buffer.data(),buffer.data()+buffer.size(),value);
         ASSERT_RETNONE2(result.ec==std::errc{},"trans "<<value<<" to chars failed.");
-        output.append(buffer.data(),result.ptr-buffer.data());
+        output.append(buffer.data(),static_cast<std::size_t>(result.ptr-buffer.data()));
     } 
     //添加额外内容，例如对日志格式进行加入东西  
     class LiteralFormatItem final:public Formatter::FormatItem{
@@ -28,7 +28,7 @@ namespace yukin::detail{
         explicit LiteralFormatItem(std::string value):m_value(std::move(value)){
         }
 
-        void format(const LogRecordView& record,FormattedRecordBuffer &output) const override {
+        void format(const LogRecordView&,FormattedRecordBuffer &output) const override {
             output.append(m_value);
         }
         private:
@@ -68,7 +68,7 @@ namespace yukin::detail{
     };
     class NewLineFormatItem final:public Formatter::FormatItem{
         public:
-        void format(const LogRecordView& record,FormattedRecordBuffer &output) const  override{
+        void format(const LogRecordView&,FormattedRecordBuffer &output) const  override{
             output.append('\n');
         }
     };
@@ -77,7 +77,7 @@ namespace yukin::detail{
         explicit DateTimeFormatItem(std::string_view format):m_format(format.empty()?DEFAULT_DATE_FORMAT:format){}
         //同1s内少调用,这里考虑使用static,进行缓存操作
         void format(const LogRecordView& record,FormattedRecordBuffer &output) const  override{
-            static thread_local u64 last_second=0;
+            static thread_local time_t last_second=0;
             static thread_local char cache_date_time[20]={'\0'};
             const auto duration=record.m_timestamp.time_since_epoch();
             const time_t current_second=static_cast<time_t>(std::chrono::duration_cast<std::chrono::seconds>(duration).count());
@@ -112,7 +112,7 @@ namespace yukin::detail{
             }
             auto remain=static_cast<u32>(microseconds);
             std::array<char,MICROSECONDS_WIDTH> digits;
-            for (size_t i = digits.size()-1; i >= 0; i--)
+            for (int i = digits.size()-1; i >= 0; i--)
             {
                 digits[i]=remain%10;
                 remain=remain/10;
@@ -140,7 +140,7 @@ namespace yukin::detail{
     
     class TabFormatItem final : public Formatter::FormatItem{
         public:
-        void format(const LogRecordView& record,FormattedRecordBuffer &output) const  override{
+        void format(const LogRecordView&,FormattedRecordBuffer &output) const  override{
             output.append('\t');
         }
     };
