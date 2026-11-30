@@ -1,0 +1,45 @@
+#ifndef YUKIN_APEENDER_H
+#define YUKIN_APEENDER_H
+
+#include<memory>
+#include<string>
+
+#include "log_level.h"
+#include "export.h"
+
+namespace yukin{
+    namespace detail{
+        //接口与实现隔离
+        class AppenderAccess;
+    }
+    class YUKIN_API Appender final{
+        public:
+        class Impl;
+        ~Appender() = default;
+        Appender(const Appender&)=delete;
+        Appender &operator=(const Appender &)=delete;
+        Appender(const Appender&&)=delete;
+        Appender &operator=(const Appender &&)=delete;
+
+        //过滤日志等级
+        void setLevel(LogLevel::Level level) noexcept;
+        [[nodiscard]] LogLevel::Level getLevel() const noexcept;
+        
+        //应用缓冲区写入操作系统的缓冲区
+        void flush();
+        //操作系统的写入硬盘的缓冲区
+        void sync();
+        private:
+        explicit Appender(std::unique_ptr<Impl> impl) noexcept;
+        std::unique_ptr<Impl> m_impl;
+        friend class detail::AppenderAccess;
+    };
+
+    using AppenderPtr = std::unique_ptr<Appender>;
+
+    [[nodiscard]] YUKIN_API AppenderPtr MakeStdoutAppender();
+    [[nodiscard]] YUKIN_API AppenderPtr MakeFileAppender(std::string file_name);
+    
+}
+
+#endif
