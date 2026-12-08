@@ -9,11 +9,12 @@
 
 namespace yukin{
     namespace detail{
-        //接口与实现隔离
+        //接口与实现隔离,纯接口类，不需要对象
         class AppenderAccess;
     }
     class YUKIN_API Appender final{
         public:
+        //类里面的所用成员函数的实现通过内部类impl实现
         class Impl;
         ~Appender() = default;
         Appender(const Appender&)=delete;
