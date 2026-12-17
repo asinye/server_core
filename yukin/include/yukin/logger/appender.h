@@ -4,12 +4,12 @@
 #include<memory>
 #include<string>
 
-#include "log_level.h"
-#include "export.h"
+#include "yukin/logger/log_level.h"
+#include "yukin/export.h"
 
 namespace yukin{
     namespace detail{
-        //接口与实现隔离,纯接口类，不需要对象
+        //接口与实现隔离,纯接口类，不需要对象，里面定义了只使用类里的哪些操作
         class AppenderAccess;
     }
     class YUKIN_API Appender final{

@@ -12,7 +12,7 @@
 #else
 #include <unistd.h>
 #endif
-
+//将formatter的记录打印到输出端
 namespace yukin{
     Appender::Appender(std::unique_ptr<Impl> impl) noexcept:m_impl(std::move(impl)){}
     void Appender::setLevel(LogLevel::Level level) noexcept{

@@ -9,7 +9,7 @@
 #include"yukin/macros.h"
 
 namespace yukin::detail{
-    /*日志器包含日志内容，日志名，日志时间*/
+    /*日志记录包含日志内容，日志名，日志时间*/
     struct LogRecordView{
         LogLevel::Level m_level= LogLevel::Level::LOG_LV_DEBUG;
         std::string_view m_loggername="";
