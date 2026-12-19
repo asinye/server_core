@@ -28,7 +28,7 @@ namespace yukin{
         void sync();
         void setRoot(LoggerPtr root) noexcept;
     private:
-        std::string name;
+        std::string m_name;
         std::atomic<LogLevel::Level> m_level{LogLevel::Level::LOG_LV_DEBUG};
 
         mutable std::shared_mutex m_mutex;
