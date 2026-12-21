@@ -118,6 +118,7 @@ namespace yukin{
         return AppenderPtr(new Appender(std::make_unique<StdoutAppenderImpl>()));
     }
     AppenderPtr detail::AppenderAccess::MakeFileAppender(std::string filename){
+        //私有构造函数配合工厂模式
         return AppenderPtr(new Appender(std::make_unique<FileAppenderImpl>(filename)));
     }
     void detail::AppenderAccess::Append(const AppenderPtr &appender,LogLevel::Level level,std::string_view formatted_record) noexcept{
