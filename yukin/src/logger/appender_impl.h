@@ -1,5 +1,5 @@
-#ifndef YUKIN_APPENDER_IMPL_H
-#define YUKIN_APPENDER_IMPL_H
+#ifndef YUKIN_SRC_LOGGER_APPENDER_IMPL_H
+#define YUKIN_SRC_LOGGER_APPENDER_IMPL_H
 
 #include <atomic>
 #include <cstdio>

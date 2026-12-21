@@ -1,5 +1,5 @@
-#ifndef YUKIN_EXPORT_H
-#define YUKIN_EXPORT_H
+#ifndef YUKIN_INCLUDE_YUKIN_EXPORT_H
+#define YUKIN_INCLUDE_YUKIN_EXPORT_H
 /*接口设计*/
 #if defined(_WIN32) && defined(YUKIN_SHARED_LIBRARY)
 #if defined(YUKIN_BUILDING_LIBRARY)

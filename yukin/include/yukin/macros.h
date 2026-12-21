@@ -1,5 +1,5 @@
-#ifndef YUKIN_MACROS_H
-#define YUKIN_MACROS_H
+#ifndef YUKIN_INCLUDE_YUKIN_MACROS_H
+#define YUKIN_INCLUDE_YUKIN_MACROS_H
 
 #include <cassert>
 #include <iostream>

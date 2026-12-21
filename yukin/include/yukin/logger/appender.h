@@ -1,5 +1,5 @@
-#ifndef YUKIN_APEENDER_H
-#define YUKIN_APEENDER_H
+#ifndef YUKIN_INCLUDE_YUKIN_LOGGER_APPENDER_H
+#define YUKIN_INCLUDE_YUKIN_LOGGER_APPENDER_H
 
 #include<memory>
 #include<string>

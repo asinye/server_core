@@ -1,5 +1,5 @@
-#ifndef YUKIN_LOGGER_H
-#define YUKIN_LOGGER_H
+#ifndef YUKIN_INCLUDE_YUKIN_LOGGER_LOGGER_H
+#define YUKIN_INCLUDE_YUKIN_LOGGER_LOGGER_H
 
 #include<memory>
 #include<string>

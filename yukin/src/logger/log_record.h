@@ -1,5 +1,5 @@
-#ifndef YUKIN_LOG_RECORD_H
-#define YUKIN_LOG_RECORD_H
+#ifndef YUKIN_SRC_LOGGER_LOG_RECORD_H
+#define YUKIN_SRC_LOGGER_LOG_RECORD_H
 
 #include<cstdint>
 #include<chrono>

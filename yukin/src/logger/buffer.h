@@ -1,5 +1,5 @@
-#ifndef YUKIN_BUFFER_H
-#define YUKIN_BUFFER_H
+#ifndef YUKIN_SRC_LOGGER_BUFFER_H
+#define YUKIN_SRC_LOGGER_BUFFER_H
 
 #include <algorithm>
 #include <array>

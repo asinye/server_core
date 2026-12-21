@@ -1,6 +1,6 @@
 /*控制日期输出的格式,根据日志记录信息组装成一条完整的记录*/
-#ifndef YUKIN_FORMATTER_H
-#define YUKIN_FORMATTER_H
+#ifndef YUKIN_SRC_LOGGER_FORMATTER_H
+#define YUKIN_SRC_LOGGER_FORMATTER_H
 
 #include <memory>
 #include <string>

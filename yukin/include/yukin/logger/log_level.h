@@ -1,5 +1,5 @@
-#ifndef YUKIN_LOGGER_LEVEL_H
-#define YUKIN_LOGGER_LEVEL_H
+#ifndef YUKIN_INCLUDE_YUKIN_LOGGER_LOG_LEVEL_H
+#define YUKIN_INCLUDE_YUKIN_LOGGER_LOG_LEVEL_H
 
 #include <cstdint>
 #include <string_view>

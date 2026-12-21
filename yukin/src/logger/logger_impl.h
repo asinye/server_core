@@ -1,5 +1,5 @@
-#ifndef YUKIN_LOGGER_IMPL_H
-#define YUKIN_LOGGER_IMPL_H
+#ifndef YUKIN_SRC_LOGGER_LOGGER_IMPL_H
+#define YUKIN_SRC_LOGGER_LOGGER_IMPL_H
 
 #include <atomic>
 #include <shared_mutex>
