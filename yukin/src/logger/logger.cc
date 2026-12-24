@@ -118,7 +118,7 @@ namespace yukin{
     void Logger::Impl::addAppender(AppenderPtr appender){
         ASSERT_RETNONE2(appender!=nullptr,"logger appender connot be null");
         std::unique_lock<std::shared_mutex> lock(m_mutex);
-        m_appender.push_back(appender);
+        m_appender.push_back(std::move(appender));
     }
     void Logger::Impl::removeAppender(const AppenderPtr& appender){
         ASSERT_RETNONE2(appender!=nullptr,"logger appender connot be null");

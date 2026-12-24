@@ -23,9 +23,9 @@
 #include<windos.h>
 #endif
 
-#include"thread_utils.h"
-#include"string_utils.h"
-#include"macros.h"
+#include"yukin/utils/thread_utils.h"
+#include"yukin/utils/string_utils.h"
+#include"yukin/macros.h"
 
 namespace yukin{
     namespace{
@@ -54,7 +54,7 @@ namespace yukin{
                     if(FAILED(::GetThreadDescription(::GetCurrentThread(),&raw_name))){
                         return {};
                     }
-                    const std::unique_pyt<wchar_t,LocalFreeDeleter> native_name(raw_name);
+                    const std::unique_ptr<wchar_t,LocalFreeDeleter> native_name(raw_name);
                     if(native_name==nullptr){
                         return {};
                     }
@@ -72,7 +72,7 @@ namespace yukin{
             #if defined(__linux__)
                 std::array<char,16> native_name{};
                 const std::size_t name_size=std::min(name.size(),native_name.size()-1);
-                std::memcpy(native_name.data(),name.data(),name.size());
+                std::memcpy(native_name.data(),name.data(),name_size);
                 (void)pthread_setname_np(pthread_self(),native_name.data());
             #elif defined(_WIN32)
                 try{
@@ -111,7 +111,7 @@ namespace yukin{
         SetNativeThreadNmae(t_thread_name);
     }
 
-    std::string_view GetThreadName(){
+    std::string_view GetThreadName() noexcept{
         return t_thread_name;
     }
 }

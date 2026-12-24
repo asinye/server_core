@@ -5,7 +5,7 @@
 #include<cstdarg>
 #include<string_view>
 
-#include"export.h"
+#include"yukin/export.h"
 
 namespace yukin{
     class  YUKIN_API StringUtils final{

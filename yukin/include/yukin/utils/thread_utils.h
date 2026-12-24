@@ -3,8 +3,8 @@
 
 #include<string>
 #include<string_view>
-#include"export.h"
-#include"macros.h"
+#include"yukin/export.h"
+#include"yukin/macros.h"
 
 namespace yukin{
     [[nodiscard]] YUKIN_API u64 GetThreadId() noexcept;
